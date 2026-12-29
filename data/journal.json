@@ -1,0 +1,47 @@
+{
+  "today": "2026-12-29",
+  "signals": [
+    {
+      "id": 1798549453972,
+      "time": "16:04",
+      "side": "SELL",
+      "pct": 80,
+      "entry": 42.1,
+      "target": 41.94,
+      "stopPrice": 42.29,
+      "profitLabel": "+$5/kg (+$0.16/oz)",
+      "setupKu": "گەڕانەوەی EMA9 + کاندڵی فرۆشتن",
+      "candleKu": "کاندڵی مۆمێنتۆمی سوور (Momentum Bear)",
+      "status": "PENDING",
+      "hitTime": null,
+      "cancelTime": null,
+      "telegramMessageId": 2
+    }
+  ],
+  "prevArchive": [],
+  "lastReportDate": "",
+  "lastChecked": "2026-12-29 16:04 (سلێمانی)",
+  "snapshot": {
+    "spot": 42.1,
+    "spotKg": 1354,
+    "updatedAt": "2026-12-29 16:04",
+    "pat5": {
+      "nameKu": "کاندڵی مۆمێنتۆمی سوور (Momentum Bear)",
+      "bias": "SELL",
+      "powerKu": "فرۆشیارەکان کۆنتڕۆڵیان هەیە ↘",
+      "explanationKu": "لەشێکی گەورەی سوور بە بێ کلکی گەورە — هێزی جوڵە بەرەو خوارەوەیە."
+    },
+    "pat15": {
+      "nameKu": "کاندڵی ئەستێرەی داکشاو (Shooting Star)",
+      "bias": "SELL",
+      "powerKu": "فشاری فرۆشتن لە سەرەوە هەیە ↘",
+      "explanationKu": "نرخ بەرزبووەتەوە بەڵام فرۆشیارەکان بە کلکێکی درێژ پاڵیان ناوەتە خوارەوە."
+    },
+    "rsi5": 34,
+    "rsi15": 37,
+    "atr15": 0.16,
+    "ema9_5": 42.16,
+    "ema21_5": 42.2,
+    "reasonKu": "گەڕانەوەی EMA9 + کاندڵی فرۆشتن"
+  }
+}
