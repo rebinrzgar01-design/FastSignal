@@ -12,36 +12,37 @@
       "profitLabel": "+$5/kg (+$0.16/oz)",
       "setupKu": "گەڕانەوەی EMA9 + کاندڵی فرۆشتن",
       "candleKu": "کاندڵی مۆمێنتۆمی سوور (Momentum Bear)",
-      "status": "PENDING",
+      "status": "CANCELLED",
       "hitTime": null,
-      "cancelTime": null,
-      "telegramMessageId": 2
+      "cancelTime": "16:54",
+      "telegramMessageId": 2,
+      "cancelPrice": 42.3
     }
   ],
   "prevArchive": [],
   "lastReportDate": "",
-  "lastChecked": "2026-12-29 16:04 (سلێمانی)",
+  "lastChecked": "2026-12-29 16:54 (سلێمانی)",
   "snapshot": {
-    "spot": 42.1,
-    "spotKg": 1354,
-    "updatedAt": "2026-12-29 16:04",
+    "spot": 42.3,
+    "spotKg": 1360,
+    "updatedAt": "2026-12-29 16:54",
     "pat5": {
-      "nameKu": "کاندڵی مۆمێنتۆمی سوور (Momentum Bear)",
-      "bias": "SELL",
-      "powerKu": "فرۆشیارەکان کۆنتڕۆڵیان هەیە ↘",
-      "explanationKu": "لەشێکی گەورەی سوور بە بێ کلکی گەورە — هێزی جوڵە بەرەو خوارەوەیە."
+      "nameKu": "کاندڵی دۆجی / دوودڵی (Doji)",
+      "bias": "NEUTRAL",
+      "powerKu": "هاوسەنگی و دوودڵی ⚖",
+      "explanationKu": "کڕیار و فرۆشیار یەکسانن — چاوەڕێی کاندڵی داخراوی دواتر بە."
     },
     "pat15": {
-      "nameKu": "کاندڵی ئەستێرەی داکشاو (Shooting Star)",
-      "bias": "SELL",
-      "powerKu": "فشاری فرۆشتن لە سەرەوە هەیە ↘",
-      "explanationKu": "نرخ بەرزبووەتەوە بەڵام فرۆشیارەکان بە کلکێکی درێژ پاڵیان ناوەتە خوارەوە."
+      "nameKu": "کاندڵی دۆجی / دوودڵی (Doji)",
+      "bias": "NEUTRAL",
+      "powerKu": "هاوسەنگی و دوودڵی ⚖",
+      "explanationKu": "کڕیار و فرۆشیار یەکسانن — چاوەڕێی کاندڵی داخراوی دواتر بە."
     },
-    "rsi5": 34,
-    "rsi15": 37,
-    "atr15": 0.16,
-    "ema9_5": 42.16,
-    "ema21_5": 42.2,
-    "reasonKu": "گەڕانەوەی EMA9 + کاندڵی فرۆشتن"
+    "rsi5": 46,
+    "rsi15": 40,
+    "atr15": 0.19,
+    "ema9_5": 42.3,
+    "ema21_5": 42.33,
+    "reasonKu": "چاوەڕێی هاوئاراستەیی کاندڵ و EMA9/EMA21 بە."
   }
 }
