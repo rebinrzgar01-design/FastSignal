@@ -2,6 +2,22 @@
   "today": "2026-12-29",
   "signals": [
     {
+      "id": 1798571312016,
+      "time": "22:08",
+      "side": "SELL",
+      "pct": 80,
+      "entry": 41.11,
+      "target": 40.95,
+      "stopPrice": 41.25,
+      "profitLabel": "+$5/kg (+$0.16/oz)",
+      "setupKu": "گەڕانەوەی EMA9 + کاندڵی فرۆشتن",
+      "candleKu": "کاندڵی مۆمێنتۆمی سوور (Momentum Bear)",
+      "status": "PENDING",
+      "hitTime": null,
+      "cancelTime": null,
+      "telegramMessageId": 15
+    },
+    {
       "id": 1798565728186,
       "time": "20:35",
       "side": "SELL",
@@ -12,10 +28,11 @@
       "profitLabel": "+$5/kg (+$0.16/oz)",
       "setupKu": "گەڕانەوەی EMA9 + کاندڵی فرۆشتن",
       "candleKu": "کاندڵی مۆمێنتۆمی سوور (Momentum Bear)",
-      "status": "PENDING",
-      "hitTime": null,
+      "status": "HIT",
+      "hitTime": "22:08",
       "cancelTime": null,
-      "telegramMessageId": 13
+      "telegramMessageId": 13,
+      "hitPrice": 41.11
     },
     {
       "id": 1798558088545,
@@ -105,28 +122,28 @@
   ],
   "prevArchive": [],
   "lastReportDate": "",
-  "lastChecked": "2026-12-29 21:18 (سلێمانی)",
+  "lastChecked": "2026-12-29 22:08 (سلێمانی)",
   "snapshot": {
-    "spot": 41.25,
-    "spotKg": 1326,
-    "updatedAt": "2026-12-29 21:18",
+    "spot": 41.11,
+    "spotKg": 1322,
+    "updatedAt": "2026-12-29 22:08",
     "pat5": {
-      "nameKu": "کاندڵی سەوزی ئاسایی",
-      "bias": "BUY",
-      "powerKu": "مەیلی کڕین کەمێک زیاترە ↗",
-      "explanationKu": "نرخ بە هێمنی بەرەو سەرەوە داخراوە."
+      "nameKu": "کاندڵی مۆمێنتۆمی سوور (Momentum Bear)",
+      "bias": "SELL",
+      "powerKu": "فرۆشیارەکان کۆنتڕۆڵیان هەیە ↘",
+      "explanationKu": "لەشێکی گەورەی سوور بە بێ کلکی گەورە — هێزی جوڵە بەرەو خوارەوەیە."
     },
     "pat15": {
-      "nameKu": "کاندڵی قووتدانی خوارەوە (Bearish Engulfing)",
+      "nameKu": "کاندڵی سووری ئاسایی",
       "bias": "SELL",
-      "powerKu": "هێزی فرۆشیارەکان زۆر بەهێزە ↘",
-      "explanationKu": "فرۆشیارەکان تەواوی کاندڵی پێشوویان قووت داوە — ئاماژەیە بۆ دابەزینی خێرا."
+      "powerKu": "مەیلی فرۆشتن کەمێک زیاترە ↘",
+      "explanationKu": "نرخ بە هێمنی بەرەو خوارەوە داخراوە."
     },
-    "rsi5": 22,
-    "rsi15": 7,
-    "atr15": 0.14,
-    "ema9_5": 41.28,
-    "ema21_5": 41.38,
-    "reasonKu": "چاوەڕێی هاوئاراستەیی کاندڵ و EMA9/EMA21 بە."
+    "rsi5": 39,
+    "rsi15": 11,
+    "atr15": 0.12,
+    "ema9_5": 41.13,
+    "ema21_5": 41.2,
+    "reasonKu": "گەڕانەوەی EMA9 + کاندڵی فرۆشتن"
   }
 }
