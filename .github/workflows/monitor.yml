@@ -20,15 +20,29 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Run monitor script
+      - name: Run monitor (1st check)
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: node monitor-github.mjs
 
-      - name: Commit updated data
+      - name: Commit data (1st)
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           git add data/
-          git diff --staged --quiet || (git commit -m "Update fast scalp data" && git push)
+          git diff --staged --quiet || (git commit -m "Update fast scalp data (1)" && git push)
+
+      - name: Wait 2.5 minutes
+        run: sleep 150
+
+      - name: Run monitor (2nd check)
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: node monitor-github.mjs
+
+      - name: Commit data (2nd)
+        run: |
+          git add data/
+          git diff --staged --quiet || (git commit -m "Update fast scalp data (2)" && git push)
