@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>زیو — سیستمی مامەڵەی خێرا (Fast Scalp)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: #07111f; color: #f1f5f9; font-family: system-ui, -apple-system, sans-serif; }
+  </style>
+</head>
+<body class="min-h-screen p-3 sm:p-5">
+  <div class="max-w-3xl mx-auto space-y-4">
+
+    <!-- Header & Live Price -->
+    <div class="bg-slate-900/90 border border-slate-700/80 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="text-lg sm:text-xl font-black text-amber-300">⚡️ زیو — مامەڵەی خێرا (Fast Scalp)</h1>
+        <p class="text-xs text-slate-400">بێ زۆن و بێ هەواڵ • ئامانج: +$0.16/oz (≈ +$5/kg سلێمانی)</p>
+      </div>
+      <div class="text-left" dir="ltr">
+        <div id="liveOz" class="text-2xl sm:text-3xl font-black text-white">--.--</div>
+        <div id="liveKg" class="text-xs text-cyan-300 font-bold">$-- / kg</div>
+      </div>
+    </div>
+
+    <!-- Candlestick Intelligence Box -->
+    <div class="bg-slate-900/90 border border-amber-500/40 rounded-2xl p-4 space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm sm:text-base font-extrabold text-amber-300">🕯️ بۆکسی کاندڵناسی (لەم کاتەدا کاندڵ چی دەڵێت؟)</h2>
+        <span id="lastUpdated" class="text-[11px] text-slate-400">نوێکردنەوە...</span>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-3">
+        <div class="bg-slate-950/80 border border-slate-700 rounded-xl p-3 space-y-1">
+          <div class="text-[11px] text-slate-400 font-bold">کاندڵی داخراوی 5m (خێرا)</div>
+          <div id="pat5Name" class="text-sm font-extrabold text-white">--</div>
+          <div id="pat5Power" class="text-xs font-bold text-cyan-300">--</div>
+          <div id="pat5Exp" class="text-xs text-slate-300 leading-relaxed">--</div>
+        </div>
+        <div class="bg-slate-950/80 border border-slate-700 rounded-xl p-3 space-y-1">
+          <div class="text-[11px] text-slate-400 font-bold">کاندڵی داخراوی 15m (تأکید)</div>
+          <div id="pat15Name" class="text-sm font-extrabold text-white">--</div>
+          <div id="pat15Power" class="text-xs font-bold text-cyan-300">--</div>
+          <div id="pat15Exp" class="text-xs text-slate-300 leading-relaxed">--</div>
+        </div>
+      </div>
+
+      <div id="metaLine" class="text-[11px] text-slate-300 bg-slate-950/60 border border-slate-800 rounded-lg px-3 py-2 flex flex-wrap gap-3" dir="ltr">
+        <span>EMA9: --</span> | <span>EMA21: --</span> | <span>RSI(5m): --</span> | <span>ATR(15m): --</span>
+      </div>
+    </div>
+
+    <!-- Stats & History -->
+    <div class="bg-slate-900/90 border border-slate-700/80 rounded-2xl p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-sm sm:text-base font-extrabold text-cyan-300">مێژووی سیگناڵەکانی ئەمڕۆ</h2>
+        <div id="statsLine" class="text-xs font-bold text-slate-200">
+          سیگناڵ: 0 | ✓ پێکرا: 0 | ✗ هەڵوەشاوە: 0 | ⏳ کراوە: 0 | Win Rate: 0%
+        </div>
+      </div>
+      <div id="signalList" class="space-y-2 text-xs">
+        <div class="bg-slate-950/60 border border-slate-700 rounded-xl p-4 text-center text-slate-400">
+          هێشتا هیچ سیگناڵێک بۆ ئەمڕۆ نییە.
+        </div>
+      </div>
+      <div id="archiveBox" class="hidden text-[11px] text-slate-300 bg-slate-950/70 border border-slate-800 rounded-lg p-2.5 text-center"></div>
+    </div>
+
+  </div>
+
+  <script>
+    const KG = 32.1507;
+
+    async function fetchLivePrice() {
+      try {
+        const r = await fetch('https://api.gold-api.com/price/XAG', { cache: 'no-store' });
+        if (r.ok) {
+          const j = await r.json();
+          const p = Number(j.price);
+          if (p > 5) {
+            document.getElementById('liveOz').textContent = '$' + p.toFixed(2) + '/oz';
+            document.getElementById('liveKg').textContent = '$' + Math.round(p * KG).toLocaleString() + ' / kg';
+          }
+        }
+      } catch {}
+    }
+
+    function calcStats(list) {
+      const total = list.length;
+      const hits = list.filter(s => s.status === 'HIT').length;
+      const cancelled = list.filter(s => s.status === 'CANCELLED').length;
+      const pending = list.filter(s => s.status === 'PENDING').length;
+      const closed = hits + cancelled;
+      const winRate = closed > 0 ? Math.round((hits / closed) * 100) : 0;
+      return { total, hits, cancelled, pending, winRate };
+    }
+
+    async function fetchJournal() {
+      try {
+        const r = await fetch('./data/journal.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!r.ok) return;
+        const st = await r.json();
+        const snap = st.snapshot || {};
+
+        document.getElementById('lastUpdated').textContent = st.lastChecked || snap.updatedAt || '';
+        if (snap.pat5) {
+          document.getElementById('pat5Name').textContent = snap.pat5.nameKu || '--';
+          document.getElementById('pat5Power').textContent = snap.pat5.powerKu || '--';
+          document.getElementById('pat5Exp').textContent = snap.pat5.explanationKu || '--';
+        }
+        if (snap.pat15) {
+          document.getElementById('pat15Name').textContent = snap.pat15.nameKu || '--';
+          document.getElementById('pat15Power').textContent = snap.pat15.powerKu || '--';
+          document.getElementById('pat15Exp').textContent = snap.pat15.explanationKu || '--';
+        }
+        document.getElementById('metaLine').textContent =
+          `EMA9(5m): $${snap.ema9_5 ?? '--'} | EMA21(5m): $${snap.ema21_5 ?? '--'} | RSI(5m): ${snap.rsi5 ?? '--'} | RSI(15m): ${snap.rsi15 ?? '--'} | ATR(15m): $${snap.atr15 ?? '--'}`;
+
+        const rows = st.signals || [];
+        const s = calcStats(rows);
+        document.getElementById('statsLine').textContent =
+          `سیگناڵ: ${s.total} | ✓ پێکرا: ${s.hits} | ✗ هەڵوەشاوە: ${s.cancelled} | ⏳ کراوە: ${s.pending} | Win Rate: ${s.winRate}%`;
+
+        const listEl = document.getElementById('signalList');
+        if (rows.length === 0) {
+          listEl.innerHTML = `<div class="bg-slate-950/60 border border-slate-700 rounded-xl p-4 text-center text-slate-400">هێشتا هیچ سیگناڵێک بۆ ئەمڕۆ نییە.</div>`;
+        } else {
+          listEl.innerHTML = rows.map(sig => {
+            const isHit = sig.status === 'HIT';
+            const isCan = sig.status === 'CANCELLED';
+            const isBuy = sig.side === 'BUY';
+            const badge = isHit
+              ? `<span class="px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-500/60 font-bold">✓ پێکرا • ${sig.hitTime || ''}</span>`
+              : isCan
+                ? `<span class="px-2 py-0.5 rounded-full bg-rose-950 text-rose-300 border border-rose-500/60 font-bold">✗ هەڵوەشاوە • ${sig.cancelTime || ''}</span>`
+                : `<span class="px-2 py-0.5 rounded-full bg-amber-950 text-amber-300 border border-amber-500/60 font-bold">⏳ کراوە</span>`;
+            return `
+              <div class="bg-slate-950/85 border ${isHit ? 'border-emerald-500/50' : (isCan ? 'border-rose-500/50' : 'border-slate-700')} rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-200 font-bold">🕒 ${sig.time}</span>
+                  <span class="px-2 py-0.5 rounded font-extrabold ${isBuy ? 'bg-emerald-950 text-emerald-300' : 'bg-rose-950 text-rose-300'}">${isBuy ? 'کڕین BUY' : 'فرۆشتن SELL'} (${sig.pct}%)</span>
+                  <span dir="ltr" class="text-white font-bold">ئۆنس: $${Number(sig.entry).toFixed(2)} → ئامانج: $${Number(sig.target).toFixed(2)}</span>
+                  <span dir="ltr" class="text-rose-300 text-[11px]">Stop: $${Number(sig.stopPrice).toFixed(2)}</span>
+                </div>
+                <div>${badge}</div>
+              </div>`;
+          }).join('');
+        }
+
+        const arch = st.prevArchive || [];
+        const archBox = document.getElementById('archiveBox');
+        if (arch.length > 0) {
+          const allPrev = arch.flatMap(d => d.signals || []);
+          const ps = calcStats(allPrev);
+          archBox.classList.remove('hidden');
+          archBox.innerHTML = `ئەرشیفی <b>${arch.length}</b> ڕۆژی پێشوو — سیگناڵ: <b>${ps.total}</b> | ✓ پێکرا: <b>${ps.hits}</b> | ✗ هەڵوەشاوە: <b>${ps.cancelled}</b> | <b class="text-cyan-300">Win Rate: ${ps.winRate}%</b>`;
+        }
+      } catch {}
+    }
+
+    fetchLivePrice();
+    fetchJournal();
+    setInterval(fetchLivePrice, 3000);
+    setInterval(fetchJournal, 30000);
+  </script>
+</body>
+</html>
