@@ -2,6 +2,22 @@
   "today": "2026-12-30",
   "signals": [
     {
+      "id": 1798597641499,
+      "time": "05:27",
+      "side": "SELL",
+      "pct": 80,
+      "entry": 41.13,
+      "target": 40.97,
+      "stopPrice": 41.29,
+      "profitLabel": "+$5/kg (+$0.16/oz)",
+      "setupKu": "گەڕانەوەی EMA9 + کاندڵی فرۆشتن",
+      "candleKu": "کاندڵی مۆمێنتۆمی سوور (Momentum Bear)",
+      "status": "PENDING",
+      "hitTime": null,
+      "cancelTime": null,
+      "telegramMessageId": 25
+    },
+    {
       "id": 1798597489327,
       "time": "05:24",
       "side": "BUY",
@@ -240,28 +256,28 @@
     }
   ],
   "lastReportDate": "2026-12-30",
-  "lastChecked": "2026-12-30 05:24 (سلێمانی)",
+  "lastChecked": "2026-12-30 05:27 (سلێمانی)",
   "snapshot": {
-    "spot": 41.17,
-    "spotKg": 1324,
-    "updatedAt": "2026-12-30 05:24",
+    "spot": 41.13,
+    "spotKg": 1322,
+    "updatedAt": "2026-12-30 05:27",
     "pat5": {
-      "nameKu": "کاندڵی مۆمێنتۆمی سەوز (Momentum Bull)",
-      "bias": "BUY",
-      "powerKu": "کڕیارەکان کۆنتڕۆڵیان هەیە ↗",
-      "explanationKu": "لەشێکی گەورەی سەوز بە بێ کلکی گەورە — هێزی جوڵە بەرەو سەرەوەیە."
+      "nameKu": "کاندڵی مۆمێنتۆمی سوور (Momentum Bear)",
+      "bias": "SELL",
+      "powerKu": "فرۆشیارەکان کۆنتڕۆڵیان هەیە ↘",
+      "explanationKu": "لەشێکی گەورەی سوور بە بێ کلکی گەورە — هێزی جوڵە بەرەو خوارەوەیە."
     },
     "pat15": {
-      "nameKu": "کاندڵی سووری ئاسایی",
+      "nameKu": "کاندڵی مۆمێنتۆمی سوور (Momentum Bear)",
       "bias": "SELL",
-      "powerKu": "مەیلی فرۆشتن کەمێک زیاترە ↘",
-      "explanationKu": "نرخ بە هێمنی بەرەو خوارەوە داخراوە."
+      "powerKu": "فرۆشیارەکان کۆنتڕۆڵیان هەیە ↘",
+      "explanationKu": "لەشێکی گەورەی سوور بە بێ کلکی گەورە — هێزی جوڵە بەرەو خوارەوەیە."
     },
-    "rsi5": 57,
-    "rsi15": 47,
-    "atr15": 0.14,
-    "ema9_5": 41.18,
-    "ema21_5": 41.18,
-    "reasonKu": "گەڕانەوەی EMA9 + کاندڵی کڕین"
+    "rsi5": 54,
+    "rsi15": 51,
+    "atr15": 0.13,
+    "ema9_5": 41.15,
+    "ema21_5": 41.16,
+    "reasonKu": "گەڕانەوەی EMA9 + کاندڵی فرۆشتن"
   }
 }
