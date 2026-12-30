@@ -12,10 +12,11 @@
       "profitLabel": "+$5/kg (+$0.16/oz)",
       "setupKu": "هاوئاراستەیی کاندڵی 5m و 15m (SELL)",
       "candleKu": "کاندڵی ئەستێرەی داکشاو (Shooting Star)",
-      "status": "PENDING",
-      "hitTime": null,
+      "status": "HIT",
+      "hitTime": "19:51",
       "cancelTime": null,
-      "telegramMessageId": 49
+      "telegramMessageId": 49,
+      "hitPrice": 40.48
     },
     {
       "id": 1798644213055,
@@ -415,28 +416,11 @@
     }
   ],
   "lastReportDate": "2026-12-30",
-  "lastChecked": "2026-12-30 19:10 (سلێمانی)",
+  "lastChecked": "2026-12-30 19:51 (سلێمانی)",
   "snapshot": {
-    "spot": 40.71,
-    "spotKg": 1309,
-    "updatedAt": "2026-12-30 19:10",
-    "pat5": {
-      "nameKu": "کاندڵی ئەستێرەی داکشاو (Shooting Star)",
-      "bias": "SELL",
-      "powerKu": "فشاری فرۆشتن لە سەرەوە هەیە ↘",
-      "explanationKu": "نرخ بەرزبووەتەوە بەڵام فرۆشیارەکان بە کلکێکی درێژ پاڵیان ناوەتە خوارەوە."
-    },
-    "pat15": {
-      "nameKu": "کاندڵی ئەستێرەی داکشاو (Shooting Star)",
-      "bias": "SELL",
-      "powerKu": "فشاری فرۆشتن لە سەرەوە هەیە ↘",
-      "explanationKu": "نرخ بەرزبووەتەوە بەڵام فرۆشیارەکان بە کلکێکی درێژ پاڵیان ناوەتە خوارەوە."
-    },
-    "rsi5": 15,
-    "rsi15": 52,
-    "atr15": 0.2,
-    "ema9_5": 40.77,
-    "ema21_5": 40.85,
-    "reasonKu": "هاوئاراستەیی کاندڵی 5m و 15m (SELL)"
+    "spot": 40.48,
+    "spotKg": 1301,
+    "updatedAt": "2026-12-30 19:51",
+    "reasonKu": "داتای کاندڵ کەمە."
   }
 }
