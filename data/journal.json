@@ -2,6 +2,22 @@
   "today": "2026-12-30",
   "signals": [
     {
+      "id": 1798594585186,
+      "time": "04:36",
+      "side": "SELL",
+      "pct": 78,
+      "entry": 41.06,
+      "target": 40.9,
+      "stopPrice": 41.2,
+      "profitLabel": "+$5/kg (+$0.16/oz)",
+      "setupKu": "هاوئاراستەیی کاندڵی 5m و 15m (SELL)",
+      "candleKu": "کاندڵی مۆمێنتۆمی سوور (Momentum Bear)",
+      "status": "PENDING",
+      "hitTime": null,
+      "cancelTime": null,
+      "telegramMessageId": 23
+    },
+    {
       "id": 1798594432773,
       "time": "04:33",
       "side": "SELL",
@@ -208,11 +224,11 @@
     }
   ],
   "lastReportDate": "2026-12-30",
-  "lastChecked": "2026-12-30 04:33 (سلێمانی)",
+  "lastChecked": "2026-12-30 04:36 (سلێمانی)",
   "snapshot": {
-    "spot": 41.14,
-    "spotKg": 1323,
-    "updatedAt": "2026-12-30 04:33",
+    "spot": 41.06,
+    "spotKg": 1320,
+    "updatedAt": "2026-12-30 04:36",
     "pat5": {
       "nameKu": "کاندڵی مۆمێنتۆمی سوور (Momentum Bear)",
       "bias": "SELL",
@@ -225,11 +241,11 @@
       "powerKu": "فرۆشیارەکان کۆنتڕۆڵیان هەیە ↘",
       "explanationKu": "لەشێکی گەورەی سوور بە بێ کلکی گەورە — هێزی جوڵە بەرەو خوارەوەیە."
     },
-    "rsi5": 41,
+    "rsi5": 40,
     "rsi15": 43,
     "atr15": 0.1,
-    "ema9_5": 41.19,
-    "ema21_5": 41.22,
+    "ema9_5": 41.11,
+    "ema21_5": 41.15,
     "reasonKu": "هاوئاراستەیی کاندڵی 5m و 15m (SELL)"
   }
 }
