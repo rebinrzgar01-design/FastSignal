@@ -2,6 +2,22 @@
   "today": "2026-12-30",
   "signals": [
     {
+      "id": 1798612100582,
+      "time": "09:28",
+      "side": "BUY",
+      "pct": 80,
+      "entry": 41.65,
+      "target": 41.81,
+      "stopPrice": 41.46,
+      "profitLabel": "+$5/kg (+$0.16/oz)",
+      "setupKu": "گەڕانەوەی EMA9 + کاندڵی کڕین",
+      "candleKu": "کاندڵی مۆمێنتۆمی سەوز (Momentum Bull)",
+      "status": "PENDING",
+      "hitTime": null,
+      "cancelTime": null,
+      "telegramMessageId": 38
+    },
+    {
       "id": 1798609347037,
       "time": "08:42",
       "side": "BUY",
@@ -313,28 +329,28 @@
     }
   ],
   "lastReportDate": "2026-12-30",
-  "lastChecked": "2026-12-30 08:42 (سلێمانی)",
+  "lastChecked": "2026-12-30 09:28 (سلێمانی)",
   "snapshot": {
-    "spot": 41.51,
-    "spotKg": 1335,
-    "updatedAt": "2026-12-30 08:42",
+    "spot": 41.65,
+    "spotKg": 1339,
+    "updatedAt": "2026-12-30 09:28",
     "pat5": {
-      "nameKu": "کاندڵی سەوزی ئاسایی",
+      "nameKu": "کاندڵی مۆمێنتۆمی سەوز (Momentum Bull)",
       "bias": "BUY",
-      "powerKu": "مەیلی کڕین کەمێک زیاترە ↗",
-      "explanationKu": "نرخ بە هێمنی بەرەو سەرەوە داخراوە."
+      "powerKu": "کڕیارەکان کۆنتڕۆڵیان هەیە ↗",
+      "explanationKu": "لەشێکی گەورەی سەوز بە بێ کلکی گەورە — هێزی جوڵە بەرەو سەرەوەیە."
     },
     "pat15": {
-      "nameKu": "کاندڵی سەوزی ئاسایی",
+      "nameKu": "کاندڵی مۆمێنتۆمی سەوز (Momentum Bull)",
       "bias": "BUY",
-      "powerKu": "مەیلی کڕین کەمێک زیاترە ↗",
-      "explanationKu": "نرخ بە هێمنی بەرەو سەرەوە داخراوە."
+      "powerKu": "کڕیارەکان کۆنتڕۆڵیان هەیە ↗",
+      "explanationKu": "لەشێکی گەورەی سەوز بە بێ کلکی گەورە — هێزی جوڵە بەرەو سەرەوەیە."
     },
-    "rsi5": 88,
-    "rsi15": 65,
-    "atr15": 0.13,
-    "ema9_5": 41.37,
-    "ema21_5": 41.25,
-    "reasonKu": "هاوئاراستەیی کاندڵی 5m و 15m (BUY)"
+    "rsi5": 64,
+    "rsi15": 74,
+    "atr15": 0.16,
+    "ema9_5": 41.63,
+    "ema21_5": 41.54,
+    "reasonKu": "گەڕانەوەی EMA9 + کاندڵی کڕین"
   }
 }
