@@ -2,6 +2,22 @@
   "today": "2026-12-30",
   "signals": [
     {
+      "id": 1798603485377,
+      "time": "07:04",
+      "side": "SELL",
+      "pct": 80,
+      "entry": 41.09,
+      "target": 40.93,
+      "stopPrice": 41.29,
+      "profitLabel": "+$5/kg (+$0.16/oz)",
+      "setupKu": "گەڕانەوەی EMA9 + کاندڵی فرۆشتن",
+      "candleKu": "کاندڵی ئەستێرەی داکشاو (Shooting Star)",
+      "status": "PENDING",
+      "hitTime": null,
+      "cancelTime": null,
+      "telegramMessageId": 28
+    },
+    {
       "id": 1798600456131,
       "time": "06:14",
       "side": "BUY",
@@ -273,16 +289,16 @@
     }
   ],
   "lastReportDate": "2026-12-30",
-  "lastChecked": "2026-12-30 07:02 (سلێمانی)",
+  "lastChecked": "2026-12-30 07:04 (سلێمانی)",
   "snapshot": {
-    "spot": 41.06,
-    "spotKg": 1320,
-    "updatedAt": "2026-12-30 07:02",
+    "spot": 41.09,
+    "spotKg": 1321,
+    "updatedAt": "2026-12-30 07:04",
     "pat5": {
-      "nameKu": "کاندڵی سەوزی ئاسایی",
-      "bias": "BUY",
-      "powerKu": "مەیلی کڕین کەمێک زیاترە ↗",
-      "explanationKu": "نرخ بە هێمنی بەرەو سەرەوە داخراوە."
+      "nameKu": "کاندڵی ئەستێرەی داکشاو (Shooting Star)",
+      "bias": "SELL",
+      "powerKu": "فشاری فرۆشتن لە سەرەوە هەیە ↘",
+      "explanationKu": "نرخ بەرزبووەتەوە بەڵام فرۆشیارەکان بە کلکێکی درێژ پاڵیان ناوەتە خوارەوە."
     },
     "pat15": {
       "nameKu": "کاندڵی دۆجی / دوودڵی (Doji)",
@@ -291,10 +307,10 @@
       "explanationKu": "کڕیار و فرۆشیار یەکسانن — چاوەڕێی کاندڵی داخراوی دواتر بە."
     },
     "rsi5": 39,
-    "rsi15": 45,
+    "rsi15": 44,
     "atr15": 0.17,
-    "ema9_5": 41.08,
-    "ema21_5": 41.12,
-    "reasonKu": "چاوەڕێی هاوئاراستەیی کاندڵ و EMA9/EMA21 بە."
+    "ema9_5": 41.12,
+    "ema21_5": 41.15,
+    "reasonKu": "گەڕانەوەی EMA9 + کاندڵی فرۆشتن"
   }
 }
