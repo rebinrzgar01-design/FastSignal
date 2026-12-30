@@ -12,10 +12,11 @@
       "profitLabel": "+$5/kg (+$0.16/oz)",
       "setupKu": "گەڕانەوەی EMA9 + کاندڵی کڕین",
       "candleKu": "کاندڵی مۆمێنتۆمی سەوز (Momentum Bull)",
-      "status": "PENDING",
+      "status": "CANCELLED",
       "hitTime": null,
-      "cancelTime": null,
-      "telegramMessageId": 38
+      "cancelTime": "10:40",
+      "telegramMessageId": 38,
+      "cancelPrice": 41.41
     },
     {
       "id": 1798609347037,
@@ -329,28 +330,28 @@
     }
   ],
   "lastReportDate": "2026-12-30",
-  "lastChecked": "2026-12-30 09:30 (سلێمانی)",
+  "lastChecked": "2026-12-30 10:40 (سلێمانی)",
   "snapshot": {
-    "spot": 41.66,
-    "spotKg": 1339,
-    "updatedAt": "2026-12-30 09:30",
+    "spot": 41.41,
+    "spotKg": 1331,
+    "updatedAt": "2026-12-30 10:40",
     "pat5": {
-      "nameKu": "کاندڵی دۆجی / دوودڵی (Doji)",
-      "bias": "NEUTRAL",
-      "powerKu": "هاوسەنگی و دوودڵی ⚖",
-      "explanationKu": "کڕیار و فرۆشیار یەکسانن — چاوەڕێی کاندڵی داخراوی دواتر بە."
+      "nameKu": "کاندڵی سەوزی ئاسایی",
+      "bias": "BUY",
+      "powerKu": "مەیلی کڕین کەمێک زیاترە ↗",
+      "explanationKu": "نرخ بە هێمنی بەرەو سەرەوە داخراوە."
     },
     "pat15": {
-      "nameKu": "کاندڵی دۆجی / دوودڵی (Doji)",
-      "bias": "NEUTRAL",
-      "powerKu": "هاوسەنگی و دوودڵی ⚖",
-      "explanationKu": "کڕیار و فرۆشیار یەکسانن — چاوەڕێی کاندڵی داخراوی دواتر بە."
+      "nameKu": "کاندڵی سەوزی ئاسایی",
+      "bias": "BUY",
+      "powerKu": "مەیلی کڕین کەمێک زیاترە ↗",
+      "explanationKu": "نرخ بە هێمنی بەرەو سەرەوە داخراوە."
     },
-    "rsi5": 66,
-    "rsi15": 76,
-    "atr15": 0.16,
-    "ema9_5": 41.63,
-    "ema21_5": 41.54,
+    "rsi5": 11,
+    "rsi15": 67,
+    "atr15": 0.12,
+    "ema9_5": 41.47,
+    "ema21_5": 41.49,
     "reasonKu": "چاوەڕێی هاوئاراستەیی کاندڵ و EMA9/EMA21 بە."
   }
 }
