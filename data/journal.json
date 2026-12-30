@@ -12,10 +12,11 @@
       "profitLabel": "+$5/kg (+$0.16/oz)",
       "setupKu": "هاوئاراستەیی کاندڵی 5m و 15m (SELL)",
       "candleKu": "کاندڵی سووری ئاسایی",
-      "status": "PENDING",
-      "hitTime": null,
+      "status": "HIT",
+      "hitTime": "19:08",
       "cancelTime": null,
-      "telegramMessageId": 47
+      "telegramMessageId": 47,
+      "hitPrice": 40.85
     },
     {
       "id": 1798635162187,
@@ -398,28 +399,11 @@
     }
   ],
   "lastReportDate": "2026-12-30",
-  "lastChecked": "2026-12-30 18:23 (سلێمانی)",
+  "lastChecked": "2026-12-30 19:08 (سلێمانی)",
   "snapshot": {
-    "spot": 41.1,
-    "spotKg": 1321,
-    "updatedAt": "2026-12-30 18:23",
-    "pat5": {
-      "nameKu": "کاندڵی سووری ئاسایی",
-      "bias": "SELL",
-      "powerKu": "مەیلی فرۆشتن کەمێک زیاترە ↘",
-      "explanationKu": "نرخ بە هێمنی بەرەو خوارەوە داخراوە."
-    },
-    "pat15": {
-      "nameKu": "کاندڵی قووتدانی خوارەوە (Bearish Engulfing)",
-      "bias": "SELL",
-      "powerKu": "هێزی فرۆشیارەکان زۆر بەهێزە ↘",
-      "explanationKu": "فرۆشیارەکان تەواوی کاندڵی پێشوویان قووت داوە — ئاماژەیە بۆ دابەزینی خێرا."
-    },
-    "rsi5": 31,
-    "rsi15": 61,
-    "atr15": 0.21,
-    "ema9_5": 41.19,
-    "ema21_5": 41.15,
-    "reasonKu": "هاوئاراستەیی کاندڵی 5m و 15m (SELL)"
+    "spot": 40.85,
+    "spotKg": 1313,
+    "updatedAt": "2026-12-30 19:08",
+    "reasonKu": "داتای کاندڵ کەمە."
   }
 }
