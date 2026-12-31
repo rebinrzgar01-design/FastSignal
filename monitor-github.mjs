@@ -316,9 +316,17 @@ export async function runMonitorCycle() {
     try { state = { ...state, ...JSON.parse(fs.readFileSync(JOURNAL_PATH, "utf-8")) }; } catch {}
   }
 
-  // Rollover daily archive
+  // Rollover daily archive — IF yesterday's report was missed (e.g. GitHub Actions ran after 00:00), SEND IT BEFORE resetting to 0!
   if (state.today !== today) {
     if (Array.isArray(state.signals) && state.signals.length > 0) {
+      if (state.lastReportDate !== state.today) {
+        const prevSt = calcStats(state.signals);
+        await sendTelegramAlert(
+          `📊 <b>ڕاپۆرتی شەوانەی شکاری خێرا (${state.today})</b>\n` +
+          `سیگناڵ: <b>${prevSt.total}</b> | ✓ پێکرا: <b>${prevSt.hits}</b> | ✗ هەڵوەشاوە: <b>${prevSt.cancelled}</b> | ⏳ کراوە: <b>${prevSt.pending}</b> | Win Rate: <b>${prevSt.winRate}%</b>`
+        );
+        state.lastReportDate = state.today;
+      }
       state.prevArchive = [{ date: state.today, signals: state.signals }, ...(state.prevArchive || [])].slice(0, 14);
     }
     state.today = today;
@@ -410,7 +418,7 @@ export async function runMonitorCycle() {
   }
 
   // 3. Nightly Report (23:15–00:45 window so delayed GitHub Actions never miss it)
-  if (((hour === 23 && min >= 15) || (hour === 0 && min <= 45)) && state.lastReportDate !== today) {
+  if (hour === 23 && min >= 30 && state.lastReportDate !== today) {
     const st = calcStats(state.signals);
     await sendTelegramAlert(
       `📊 <b>ڕاپۆرتی شەوانەی شکاری خێرا (${today})</b>\n` +
