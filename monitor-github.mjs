@@ -232,17 +232,17 @@ function evaluateFastScalp(spot, c5m, c15m, dayOfWeek) {
   const nearEma = Math.abs(last5.c - ema9_5) <= Math.max(0.05, atr15 * 0.6);
 
   let side = null, pct = 0, setupKu = "";
-  if (crossUp && rsi5 >= 45 && rsi5 <= 72) {
+  if (crossUp && rsi5 >= 40 && rsi5 <= 76) {
     side = "BUY"; pct = 84; setupKu = "بڕینی EMA9 بۆ سەرەوە (Cross Up)";
-  } else if (crossDown && rsi5 <= 55 && rsi5 >= 28) {
+  } else if (crossDown && rsi5 <= 60 && rsi5 >= 24) {
     side = "SELL"; pct = 84; setupKu = "بڕینی EMA9 بۆ خوارەوە (Cross Down)";
-  } else if (trendUp && pat5.bias === "BUY" && nearEma && rsi5 >= 42 && rsi5 <= 70) {
-    side = "BUY"; pct = 80; setupKu = "گەڕانەوەی EMA9 + کاندڵی کڕین";
-  } else if (trendDown && pat5.bias === "SELL" && nearEma && rsi5 <= 58 && rsi5 >= 30) {
-    side = "SELL"; pct = 80; setupKu = "گەڕانەوەی EMA9 + کاندڵی فرۆشتن";
-  } else if (pat15.bias === "BUY" && pat5.bias === "BUY" && rsi15 < 68 && spot > ema21_5) {
+  } else if (trendUp && pat5.bias === "BUY" && rsi5 >= 38 && rsi5 <= 74) {
+    side = "BUY"; pct = 80; setupKu = "مۆمێنتۆمی کڕین (EMA9 > EMA21 + کاندڵی 5m)";
+  } else if (trendDown && pat5.bias === "SELL" && rsi5 <= 62 && rsi5 >= 26) {
+    side = "SELL"; pct = 80; setupKu = "مۆمێنتۆمی فرۆشتن (EMA9 < EMA21 + کاندڵی 5m)";
+  } else if (pat15.bias === "BUY" && pat5.bias === "BUY" && rsi15 < 74) {
     side = "BUY"; pct = 78; setupKu = "هاوئاراستەیی کاندڵی 5m و 15m (BUY)";
-  } else if (pat15.bias === "SELL" && pat5.bias === "SELL" && rsi15 > 32 && spot < ema21_5) {
+  } else if (pat15.bias === "SELL" && pat5.bias === "SELL" && rsi15 > 26) {
     side = "SELL"; pct = 78; setupKu = "هاوئاراستەیی کاندڵی 5m و 15m (SELL)";
   }
 
