@@ -420,11 +420,11 @@
     }
   ],
   "lastReportDate": "2026-12-31",
-  "lastChecked": "2026-12-31 10:34 (سلێمانی)",
+  "lastChecked": "2026-12-31 10:44 (سلێمانی)",
   "snapshot": {
-    "spot": 42.3,
-    "spotKg": 1360,
-    "updatedAt": "2026-12-31 10:34",
+    "spot": 42.26,
+    "spotKg": 1359,
+    "updatedAt": "2026-12-31 10:44",
     "reasonKu": "داتای کاندڵ کەمە."
   }
 }
